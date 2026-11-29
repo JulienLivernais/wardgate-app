@@ -12,9 +12,9 @@ class Settings(BaseSettings):
 
     HTTP_TIMEOUT_SECONDS: float = 5.0
     DNS_TIMEOUT_SECONDS: float = 3.0
-    MAX_REDIRECTS: int = 5
-    MAX_RESPONSE_BYTES: int = 65_536
-    USER_AGENT: str = "WardGate/0.1 (+https://github.com/JulienLivernais/wardgate-app)"
+    MAX_REDIRECTS: int = 5  # redirects followed
+    MAX_RESPONSE_BYTES: int = 65_536  # bytes read
+    USER_AGENT: str = "WardGate/0.1 (+https://github.com/JulienLivernais/wardgate-app)"  # identity
 
     FRONTEND_URL: str = "http://localhost:5173"
 
