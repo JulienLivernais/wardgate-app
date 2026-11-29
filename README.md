@@ -1,4 +1,4 @@
-WardGate
+WardGate (In progress)
 ----------
 
 WardGate is a FastAPI service that checks the security of a web application.
