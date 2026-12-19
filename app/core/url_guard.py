@@ -1,10 +1,8 @@
 import ipaddress
 from dataclasses import dataclass
 from urllib.parse import urlsplit
-
 import dns.exception
 import dns.resolver
-
 from app.core.config import settings
 
 
