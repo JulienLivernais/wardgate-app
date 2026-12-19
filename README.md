@@ -13,6 +13,27 @@ WHAT IT CHECKS
 5. Cookies
 6. CORS
 
+ARCHITECTURE
+----------
+1. Request validation
+- The URL must be a valid http or https URL (Pydantic)
+
+2. URL guard: is the address public?
+- Only http and https, ports 80 and 443
+- No username or password in the URL
+- The domain is resolved to its IP addresses (DNS)
+- Every IP must be public
+- Protects the server against SSRF (server-side request forgery)
+
+3. Safe fetch
+- WardGate connects to the verified IP, not to the domain again
+- Every redirect goes through the URL guard again (5 redirects max)
+- Limits on response time (5 s) and response size (64 KB)
+
+4. Checks
+
+5. Report
+
 STACK
 ----------
 * Python
