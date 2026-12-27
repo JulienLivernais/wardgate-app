@@ -13,6 +13,6 @@ app.include_router(scans.router)
 
 
 @app.get("/health")
-def health():
+def app_is_running():
     return {"status": "ok"}
 
