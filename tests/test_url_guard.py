@@ -58,6 +58,7 @@ def test_url_without_host_is_rejected():
 
 
 def test_domain_with_one_internal_ip_is_rejected(monkeypatch):
+    # Fake DNS result: one public IP and one internal IP
     monkeypatch.setattr(url_guard, "resolve_host", lambda host: ["93.184.215.14", "10.0.0.5"])
     with pytest.raises(UnsafeURLError):
         check_url("https://mixed.example")
@@ -79,6 +80,7 @@ def test_default_port_for_http():
 
 
 def test_public_domain_is_accepted(monkeypatch):
+    # Fake DNS result: no network needed
     monkeypatch.setattr(url_guard, "resolve_host", lambda host: ["93.184.215.14"])
     target = check_url("https://example.com/page")
     assert target.host == "example.com"
