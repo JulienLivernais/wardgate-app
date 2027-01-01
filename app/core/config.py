@@ -8,7 +8,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    DATABASE_URL: str
+    DATABASE_URL: str | None = None
 
     HTTP_TIMEOUT_SECONDS: float = 5.0
     DNS_TIMEOUT_SECONDS: float = 3.0
