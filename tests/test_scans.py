@@ -4,13 +4,14 @@ from fastapi.testclient import TestClient
 from app.core.http_client import FetchError, FetchResult
 from app.main import app
 from app.services import scanner
+from app.checks import https
 
 
 client = TestClient(app)
 
 
 # Fake responses
-def fake_fetch_ok(url: str) -> FetchResult:
+def fake_fetch_ok(url: str, **kwargs) -> FetchResult:
     return FetchResult(
         url=url,
         status_code=200,
@@ -19,7 +20,7 @@ def fake_fetch_ok(url: str) -> FetchResult:
     )
 
 
-def fake_fetch_timeout(url: str) -> FetchResult:
+def fake_fetch_timeout(url: str, **kwargs) -> FetchResult:
     raise FetchError("example.com did not respond in time.")
 
 
@@ -33,6 +34,7 @@ def test_app_is_running():
 # POST /scans
 def test_scan_returns_report(monkeypatch):
     monkeypatch.setattr(scanner, "safe_fetch", fake_fetch_ok)
+    monkeypatch.setattr(https, "safe_fetch", fake_fetch_ok)
 
     response = client.post("/scans", json={"url": "https://example.com"})
 
@@ -40,7 +42,7 @@ def test_scan_returns_report(monkeypatch):
     data = response.json()
     assert data["url"] == "https://example.com/"
     assert "scanned_at" in data
-    assert len(data["checks"]) == 6
+    assert len(data["checks"]) == 9
     assert data["recommendations"] == []
 
 
